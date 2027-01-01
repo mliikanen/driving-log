@@ -36,7 +36,7 @@ On the change's branch, in this order:
    summary, which have no thread. A fix that changes behavior updates the change's spec deltas, design and tasks too.
 4. **`/opsx:archive` as the last commit**, once review is done: it syncs the deltas into `openspec/specs/` and moves the
    change into `archive/`. Archiving earlier would mean editing the main specs and archived artifacts by hand when
-   review changes something. The checks must pass again after it.
+   review changes something. The `change-archived` check fails until then. The checks must pass again after it.
 5. **Squash-merge** the PR into `main`, the only merge method the repository allows. The branch doesn't need to be up
    to date with `main` first; CI on `main` runs again after the merge.
 
@@ -89,14 +89,18 @@ before your Maestro check and the archive: wait until the herd's status pane sho
 three required checks (`.github/workflows/pr-check.yml`): `tests-and-build` (shared tests, debug build), `code-quality`
 (`./gradlew codeQuality`) and `spec-validation` (`scripts/validate-specs.sh`, strict, after the scripts' own tests). Each fails on a
 failure of any of its parts and names the failing step or finding; `spec-validation` needs no build, so it reports
-within a minute without waiting for the others. CI builds and tests the Android targets only, never iOS. A fourth,
+within a minute without waiting for the others. CI builds and tests the Android targets only, never iOS.
+
+A fourth required check, `change-archived` (`change-archived.yml`), runs on PRs only. It fails while the PR holds a change that
+isn't archived, so it's red from marking the PR ready until the archive commit: that's expected during review. It passes on a
+draft, which can't be merged anyway, and on a PR without an OpenSpec change. A fifth,
 informational one, `release-notes` (`release-notes.yml`), shows what merging would publish and updates when you edit
 the description.
 
 What protects `main` lives in GitHub's settings, not in this repository; this is what they are meant to say:
 
 - **Ruleset `main-is-pr-only`:** `main` takes changes only through PRs, from everyone: there is no bypass, the
-  administrator included. The merge waits until all three checks pass on the PR's latest commit and every review
+  administrator included. The merge waits until all four required checks pass on the PR's latest commit and every review
   thread is resolved. No approving review is required, and the branch doesn't have to be up to date with `main`.
 - **Ruleset `main-retain`:** `main` can't be deleted or force-pushed.
 - **Repository merge settings:** squash merges only (merge commits and rebase merges are off), so `main`'s history is

@@ -233,3 +233,17 @@ test('pruning for a release that does not exist is an error', () => {
   assert.equal(sh(root, 'ci/prune-release-skips.sh', 'dist-v9-missing').status, 2);
   rmSync(root, { recursive: true, force: true });
 });
+
+// ---- change-archived.sh: nothing is merged with an open change
+
+test('an open change fails, and passes once it is archived', () => {
+  const root = repo();
+  const check = () => spawnSync('bash', [join(scripts, 'ci/change-archived.sh'), root], { encoding: 'utf8' });
+  commit(root, 'archived', archive('2026-10-12-done'));
+  assert.equal(check().status, 0);
+  commit(root, 'proposed', { 'openspec/changes/add-widgets/proposal.md': '# Proposal' });
+  const { status, stdout } = check();
+  assert.equal(status, 1);
+  assert.match(stdout, /add-widgets/);
+  rmSync(root, { recursive: true, force: true });
+});
