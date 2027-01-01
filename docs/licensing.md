@@ -52,7 +52,7 @@ checked into the repository, next to the material or as the project's own `LICEN
 the material's entry links to that copy. A link to an external site alone is not enough.
 
 - MIT material keeps its license text next to it: the Phosphor icons' entry links to `docs/icons/phosphor/LICENSE`,
-  the OpenSpec skills' and commands' to `.claude/OPENSPEC-LICENSE`.
+  the OpenSpec skills' to `.agents/OPENSPEC-LICENSE`.
 - Material under the Apache License 2.0, such as the PaddleOCR models, links to the project's own `LICENSE`.
 
 ## Downloaded dependencies

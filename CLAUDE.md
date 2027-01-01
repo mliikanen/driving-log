@@ -11,11 +11,11 @@ implement a feature or behavior change without a change in `openspec/changes/`.
 **Every change lives on its own branch, `change/<name>`, never on `main`** (`docs/change-workflow.md`). Create it
 from `main` in a worktree (`git worktree add ../driving-log-<name> -b change/<name> main`) and work there:
 
-1. `/opsx:propose <name>` (or `openspec new change <name>`): proposal, spec deltas, design, tasks; commit on the
+1. `/openspec-propose <name>` (or `openspec new change <name>`): proposal, spec deltas, design, tasks; commit on the
    branch, push, open a draft PR
 2. Review and refine the artifacts before writing code
-3. `/opsx:apply`: implement `tasks.md` item by item, ticking them off
-4. `/opsx:archive`: merge the deltas into `openspec/specs/` when done, then merge the branch into `main`
+3. `/openspec-apply-change`: implement `tasks.md` item by item, ticking them off
+4. `/openspec-archive-change`: merge the deltas into `openspec/specs/` when done, then merge the branch into `main`
 
 `main`'s `openspec/changes/` holds only `archive/`. Changes in flight are the `change/*` branches
 (`git branch -a --list '*change/*'`): check them before proposing, and record a needed one in `.openspec.yaml`
