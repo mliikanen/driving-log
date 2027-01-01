@@ -1,0 +1,27 @@
+# Keeps a pull request from merging while it holds a change that isn't archived. Required on main (docs/change-workflow.md).
+# A draft passes, because a proposal is reviewed there, and a draft can't be merged. Its own workflow, because it must run again
+# when a draft is marked ready, which needs no new build.
+name: Change archived
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: change-archived-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  change-archived:
+    name: change-archived
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A step is skipped, not the job, so that the check always reports.
+      - name: Every change is archived
+        if: ${{ !github.event.pull_request.draft }}
+        run: scripts/ci/change-archived.sh
