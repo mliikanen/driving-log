@@ -15,7 +15,7 @@ to it. How the herd itself works is documented only in the herd repository: [usi
 2. Before proposing, see what else is in flight: `git fetch` and `git branch -r --list 'origin/change/*'`, or the open
    draft PRs. If the new change needs another one merged first, record it in its `.openspec.yaml`:
    `depends_on: [<other-change>]`.
-3. `/opsx:propose` in the worktree, review and refine the artifacts, and commit on the branch.
+3. `/openspec-propose` in the worktree, review and refine the artifacts, and commit on the branch.
 4. Push the branch and open a **draft PR**. That's where the proposal is reviewed. Refining it is more commits on the
    branch.
 
@@ -25,7 +25,7 @@ Never commit a proposal to `main`.
 
 On the change's branch, in this order:
 
-1. `/opsx:apply`, then the final regression run. The PR stays a **draft** while tasks are open.
+1. `/openspec-apply-change`, then the final regression run. The PR stays a **draft** while tasks are open.
 2. **Mark the PR ready for review** once every task is done and the regression run passes. That's the signal that
    review starts. Before marking it ready, give the PR description a **`## Release notes` section**: plain-language
    bullets for testers about what they will notice, not how it was built. It is what merging publishes
@@ -34,7 +34,7 @@ On the change's branch, in this order:
 3. **Review cycles**: Copilot's review and/or a person's. Fix what's raised on the branch, reply to each comment and
    resolve its thread, and repeat until nothing is open, including the "Previously missed" notes in Copilot's review
    summary, which have no thread. A fix that changes behavior updates the change's spec deltas, design and tasks too.
-4. **`/opsx:archive` as the last commit**, once review is done: it syncs the deltas into `openspec/specs/` and moves the
+4. **`/openspec-archive-change` as the last commit**, once review is done: it syncs the deltas into `openspec/specs/` and moves the
    change into `archive/`. Archiving earlier would mean editing the main specs and archived artifacts by hand when
    review changes something. The `change-archived` check fails until then. The checks must pass again after it.
 5. **Squash-merge** the PR into `main`, the only merge method the repository allows. The branch doesn't need to be up

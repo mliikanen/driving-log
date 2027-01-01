@@ -7,16 +7,16 @@ Kotlin Multiplatform app for tracking trips and mileage, developed spec-first wi
 - JDK 17+ (21 recommended)
 - Android SDK (set `sdk.dir` in `local.properties`)
 - Xcode on macOS for iOS builds
-- Node.js 20.19+ and OpenSpec: `npm install -g @fission-ai/openspec@latest`
+- Node.js 22.20+ and OpenSpec: `npm install -g @fission-ai/openspec@2.5.0`, the version CI validates with
 
 ## Getting started with OpenSpec
 
 ```sh
-openspec init          # choose Claude Code; adds slash commands/skills, keeps openspec/config.yaml
+openspec init          # choose Claude Code; adds its skills, keeps openspec/config.yaml
 openspec list --specs
 ```
 
-Then in Claude Code: `/opsx:propose <first-feature>`, review, `/opsx:apply`, `/opsx:archive`.
+Then in Claude Code: `/openspec-propose <first-feature>`, review, `/openspec-apply-change`, `/openspec-archive-change`.
 
 ## Build
 

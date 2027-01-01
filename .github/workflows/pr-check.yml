@@ -45,7 +45,7 @@ jobs:
           node-version: "24"
       # The version the project's specs are validated with locally; bump it here deliberately.
       - name: Install the OpenSpec CLI
-        run: npm install -g @fission-ai/openspec@1.14.1
+        run: npm install -g @fission-ai/openspec@2.5.0
       # The repository scripts' own tests (scripts/*.test.mjs), then the spec validation: every main spec and every
       # active change, strictly (scripts/validate-specs.sh).
       - name: Script tests
